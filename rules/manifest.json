@@ -1,0 +1,76 @@
+{
+ "version": "2026-12-31",
+ "updatedAt": "2026-12-31T10:49:28Z",
+ "lists": [
+  {
+   "file": "gfw.txt",
+   "verdict": "proxy",
+   "count": 4537,
+   "bytes": 97333,
+   "sha256": "47169d3daf62da1f4523d0ae1ad24245849915a461d9780c090ac83eadc9223e"
+  },
+  {
+   "file": "proxy.txt",
+   "verdict": "proxy",
+   "count": 26852,
+   "bytes": 611281,
+   "sha256": "68efcb16bf56590ec4c0d644e23b93b1ec559506ae163589fd56de029457d243"
+  },
+  {
+   "file": "apple.txt",
+   "verdict": "direct",
+   "count": 165,
+   "bytes": 5424,
+   "sha256": "37ef6f3a097787c0d4aa4f357be2fa360e13fc35b2b8f5dd5607a73160739f0f"
+  },
+  {
+   "file": "google.txt",
+   "verdict": "proxy",
+   "count": 112,
+   "bytes": 3368,
+   "sha256": "797233099a0730b9e43b6f784bbb8d5f8f271a3049f54d35b72be4d83b1dd070"
+  },
+  {
+   "file": "icloud.txt",
+   "verdict": "direct",
+   "count": 53,
+   "bytes": 1146,
+   "sha256": "558acd61c09cd088e5e3808041d324f7e09bdb63feebd823b6819fd004d4066b"
+  },
+  {
+   "file": "private.txt",
+   "verdict": "direct",
+   "count": 118,
+   "bytes": 3543,
+   "sha256": "cf90beec68da49318d2c94b5ccf1cc68b12dad979cc0bbec3ba5afb0b16ebd3a"
+  },
+  {
+   "file": "greatfire.txt",
+   "verdict": "proxy",
+   "count": 12,
+   "bytes": 307,
+   "sha256": "b0805e66eb91a74ade046609ca7d5ed857ea1e72cb33f7750b33e5fcda548b63"
+  },
+  {
+   "file": "tld-not-cn.txt",
+   "verdict": "proxy",
+   "count": 817,
+   "bytes": 11625,
+   "sha256": "16e873a2aeb009d3ca9eca2cf0f0e69dcf2b226285f1ca281b9956dcb651c93e"
+  },
+  {
+   "file": "direct.txt",
+   "verdict": "direct",
+   "count": 108563,
+   "bytes": 2237383,
+   "sha256": "af3df08e95bc1cd4142632e31ae463a696646c2fe96705e3aacda662bdb1a3ad"
+  },
+  {
+   "file": "reject.txt",
+   "verdict": "block",
+   "count": 222101,
+   "bytes": 6443839,
+   "sha256": "c65cf6629e02e405e997fbc84cc0beb260dbb5d7556b99f7e2c1257327904ed4"
+  }
+ ]
+}
