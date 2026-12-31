@@ -713,7 +713,7 @@ class AppState extends ChangeNotifier {
   // ---- 规则包（10 个域名列表，自动下载，每天检查更新） ----
 
   /// Where the pack and its manifest live.
-  static const rulesPackBase = 'https://dl.1122275.xyz/rules';
+  static const rulesPackBase = 'https://raw.githubusercontent.com/lake3910/marmot-android/main/rules';
 
   /// The manifest's version (its date) and how many entries its lists hold.
   String rulesPackVersion = '';
