@@ -1,0 +1,53 @@
+name: build-apk
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mobile/**"
+      - "go.mod"
+      - "go.sum"
+      - ".github/workflows/build-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.1
+          cache: true
+      - name: build Go core AAR
+        run: |
+          go install golang.org/x/mobile/cmd/gomobile@latest
+          go install golang.org/x/mobile/cmd/gobind@latest
+          go get golang.org/x/mobile/bind@latest
+          "$(go env GOPATH)/bin/gomobile" init
+          mkdir -p mobile/trial/packages/yamabiko_core/android/libs
+          "$(go env GOPATH)/bin/gomobile" bind -target=android -androidapi 24 \
+            -o mobile/trial/packages/yamabiko_core/android/libs/yamabiko.aar ./mobile
+          git checkout -- go.mod go.sum
+      - name: build APK (arm64)
+        run: |
+          cd mobile/trial
+          flutter pub get
+          flutter build apk --release --target-platform android-arm64
+      - name: upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: marmot-android-arm64
+          path: mobile/trial/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
