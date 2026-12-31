@@ -1,6 +1,6 @@
 {
  "version": "2026-12-31",
- "updatedAt": "2026-12-31T10:49:28Z",
+ "updatedAt": "2026-12-31T22:55:43Z",
  "lists": [
   {
    "file": "gfw.txt",
@@ -12,9 +12,9 @@
   {
    "file": "proxy.txt",
    "verdict": "proxy",
-   "count": 26852,
-   "bytes": 611281,
-   "sha256": "68efcb16bf56590ec4c0d644e23b93b1ec559506ae163589fd56de029457d243"
+   "count": 26853,
+   "bytes": 611295,
+   "sha256": "c67a98ccde1f07c18000d43eb245a431a94bb2fd18efb21a36b87a56ea57144d"
   },
   {
    "file": "apple.txt",
@@ -61,16 +61,16 @@
   {
    "file": "direct.txt",
    "verdict": "direct",
-   "count": 108563,
-   "bytes": 2237383,
-   "sha256": "af3df08e95bc1cd4142632e31ae463a696646c2fe96705e3aacda662bdb1a3ad"
+   "count": 108610,
+   "bytes": 2238385,
+   "sha256": "c00f5d4b158a22d90ffc0356fc86c2a6aea1c7ebde454232f9d1494a46809c83"
   },
   {
    "file": "reject.txt",
    "verdict": "block",
-   "count": 222101,
-   "bytes": 6443839,
-   "sha256": "c65cf6629e02e405e997fbc84cc0beb260dbb5d7556b99f7e2c1257327904ed4"
+   "count": 222516,
+   "bytes": 6455135,
+   "sha256": "b132456c6d5933447a73616c3e10ddcc512fc58153e7eeaca1bb675a61769021"
   }
  ]
 }
