@@ -23,11 +23,11 @@ import 'theme.dart';
 
 /// The manifest the project's own file host serves (the fallback).
 const kUpdateManifestUrl =
-    'https://dl.1122275.xyz/yamabiko-android-update.json';
+    '';
 
 /// The project's newest GitHub release, same packages, asked first.
 const kUpdateReleaseUrl =
-    'https://api.github.com/repos/jidori0527/marmot-android/releases/latest';
+    'https://api.github.com/repos/lake3910/marmot-android/releases/latest';
 
 class UpdateAsset {
   final String url;
