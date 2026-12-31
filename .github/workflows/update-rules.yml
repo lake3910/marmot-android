@@ -1,0 +1,49 @@
+name: update-rules
+
+on:
+  schedule:
+    - cron: "0 18 * * *"   # 每天 UTC 18:00 = 北京时间次日 02:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch from Loyalsoldier upstream and build manifest
+        run: |
+          mkdir -p rules && cd rules
+          BASE=https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release
+          # 文件名:判定
+          for pair in gfw:proxy proxy:proxy apple:direct google:proxy icloud:direct \
+                      private:direct greatfire:proxy tld-not-cn:proxy direct:direct reject:block; do
+            f="${pair%%:*}.txt"
+            curl -fsSL -o "$f" "$BASE/$f"
+          done
+          python3 - <<'PY'
+          import json, hashlib, datetime
+          verdicts = {"gfw":"proxy","proxy":"proxy","apple":"direct","google":"proxy",
+                      "icloud":"direct","private":"direct","greatfire":"proxy",
+                      "tld-not-cn":"proxy","direct":"direct","reject":"block"}
+          lists = []
+          for name, verdict in verdicts.items():
+              data = open(f"{name}.txt","rb").read()
+              count = data.decode().count('"+.')
+              lists.append({"file": f"{name}.txt", "verdict": verdict, "count": count,
+                            "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+          manifest = {"version": datetime.date.today().isoformat(),
+                      "updatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                      "lists": lists}
+          json.dump(manifest, open("manifest.json","w"), indent=1)
+          print("manifest built", manifest["version"])
+          PY
+      - name: commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add rules/
+          git diff --cached --quiet || git commit -m "rules: update $(date -u +%F)"
+          git push
