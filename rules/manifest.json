@@ -1,6 +1,6 @@
 {
- "version": "2026-12-31",
- "updatedAt": "2026-12-31T22:55:43Z",
+ "version": "2027-01-01",
+ "updatedAt": "2027-01-01T22:58:44Z",
  "lists": [
   {
    "file": "gfw.txt",
@@ -68,9 +68,9 @@
   {
    "file": "reject.txt",
    "verdict": "block",
-   "count": 222516,
-   "bytes": 6455135,
-   "sha256": "b132456c6d5933447a73616c3e10ddcc512fc58153e7eeaca1bb675a61769021"
+   "count": 222885,
+   "bytes": 6465190,
+   "sha256": "f7f307702d990d81502a3e5acede7b39010661c3f462537cb3e249bc75e54909"
   }
  ]
 }
